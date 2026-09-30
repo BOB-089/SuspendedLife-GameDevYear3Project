@@ -1,16 +1,21 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerInteract : MonoBehaviour
 {
-    [SerializeField] private Camera playerCamera;
     [SerializeField] private float interactDistance = 3f;
+    private Camera mainCamera;
+
+    private void Awake()
+    {
+        mainCamera = Camera.main;
+    }
 
     private void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.E))
-            return;
+        if (!Keyboard.current.eKey.wasPressedThisFrame) { return; }
 
-        Ray ray = playerCamera.ScreenPointToRay(
+        Ray ray = mainCamera.ScreenPointToRay(
             new Vector3(Screen.width / 2f, Screen.height / 2f)
         );
 
