@@ -15,9 +15,7 @@ public class PlayerInteract : MonoBehaviour
     {
         if (!Keyboard.current.eKey.wasPressedThisFrame) { return; }
 
-        Ray ray = mainCamera.ScreenPointToRay(
-            new Vector3(Screen.width / 2f, Screen.height / 2f)
-        );
+        Ray ray = mainCamera.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f));
 
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
