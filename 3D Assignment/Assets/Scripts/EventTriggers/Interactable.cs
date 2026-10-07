@@ -7,6 +7,10 @@ public class Interactable : MonoBehaviour
 
     public void Interact()
     {
+        if (TryGetComponent<Holdable>(out Holdable holdable))
+        {
+            PlayerManager.Instance.HeldItemManager.EquipItem(holdable);
+        }
         onInteracted.Invoke();
     }
 }
