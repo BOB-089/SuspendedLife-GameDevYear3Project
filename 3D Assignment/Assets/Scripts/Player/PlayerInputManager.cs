@@ -44,8 +44,18 @@ public class PlayerInputManager : MonoBehaviour
         sprint = value.isPressed;
     }
 
-    public void OnDrop(InputValue value)
+    public void OnDrop()
     {
-        if (value.isPressed) { PlayerManager.Instance.HeldItemManager.DropItem(); }
+        PlayerManager.Instance.HeldItemManager.DropItem();
+    }
+
+    public void OnThrowStart()
+    {
+        PlayerManager.Instance.HeldItemManager.ChargeThrow();
+    }
+
+    public void OnThrow()
+    {
+        PlayerManager.Instance.HeldItemManager.ThrowItem();
     }
 }

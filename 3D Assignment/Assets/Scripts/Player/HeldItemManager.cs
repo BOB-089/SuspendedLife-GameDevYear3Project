@@ -3,8 +3,15 @@ using UnityEngine;
 public class HeldItemManager : MonoBehaviour
 {
     [SerializeField] private Transform handAttachPoint;
+    [SerializeField] private float throwForce = 5f;
     private Holdable heldItem;
     public bool HasItem => heldItem != null;
+    private Camera playerCamera;
+
+    private void Start()
+    {
+        playerCamera = Camera.main;
+    }
 
     public void EquipItem(Holdable item)
     {
@@ -21,6 +28,24 @@ public class HeldItemManager : MonoBehaviour
         if (heldItem == null) { return; }
         heldItem.transform.SetParent(null);
         heldItem.rb.isKinematic = false;
+        heldItem = null;
+    }
+
+    public void ChargeThrow()
+    {
+        // Show bar until it throws
+    }
+
+    public void ThrowItem()
+    {
+        if (heldItem == null) { return; }
+        heldItem.transform.SetParent(null);
+        heldItem.rb.isKinematic = false;
+        Vector3 targetPoint = playerCamera.transform.position + playerCamera.transform.forward * 5f;
+        Vector3 arc = Vector3.up * 0.4f;
+        Vector3 throwDirection = ((targetPoint - heldItem.transform.position) + arc).normalized;
+        heldItem.rb.linearVelocity += throwDirection * throwForce;
+        // Animation
         heldItem = null;
     }
 
