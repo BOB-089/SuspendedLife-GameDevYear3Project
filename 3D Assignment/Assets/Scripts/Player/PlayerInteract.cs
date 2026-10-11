@@ -15,12 +15,12 @@ public class PlayerInteract : MonoBehaviour
     private void Update()
     {
         Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
-        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
+        if (Physics.Raycast(ray, out RaycastHit objectHit, interactDistance))
         {
-            if (hit.collider.TryGetComponent(out Interactable interactable)) // skip if is held item, or connect hand and item to screen
+            if (objectHit.transform.TryGetComponent(out Interactable interactable)) // skip if is held item, or connect hand and item to screen
             {
                 if (!interactIcon.activeSelf) { interactIcon.SetActive(true); }
-                if (Keyboard.current.eKey.wasPressedThisFrame) { interactable.Interact(); }
+                if (Keyboard.current.eKey.wasPressedThisFrame) { interactable.Interact(); } // Maybe move to input system
                 return;
             }
         }
