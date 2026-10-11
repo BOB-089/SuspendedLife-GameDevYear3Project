@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerInteract : MonoBehaviour
 {
     [SerializeField] private float interactDistance = 3f;
+    [SerializeField] private GameObject interactIcon;
     private Camera mainCamera;
 
     private void Awake()
@@ -13,16 +14,16 @@ public class PlayerInteract : MonoBehaviour
 
     private void Update()
     {
-        if (!Keyboard.current.eKey.wasPressedThisFrame) { return; }
-
-        Ray ray = mainCamera.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f));
-
+        Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
-            if (hit.collider.TryGetComponent(out Interactable interactable))
+            if (hit.collider.TryGetComponent(out Interactable interactable)) // skip if is held item, or connect hand and item to screen
             {
-                interactable.Interact();
+                if (!interactIcon.activeSelf) { interactIcon.SetActive(true); }
+                if (Keyboard.current.eKey.wasPressedThisFrame) { interactable.Interact(); }
+                return;
             }
         }
+        if (interactIcon.activeSelf) { interactIcon.SetActive(false); }
     }
 }

@@ -14,6 +14,5 @@ public class PlayerManager : MonoBehaviour
         }
         Instance = this;
         HeldItemManager = GetComponent<HeldItemManager>();
-        Debug.Log(HeldItemManager);
     }
 }

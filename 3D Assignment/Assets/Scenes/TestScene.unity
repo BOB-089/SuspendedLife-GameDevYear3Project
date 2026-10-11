@@ -1150,6 +1150,18 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 4416926081852918490, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      propertyPath: MoveSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416926081852918490, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      propertyPath: SprintSpeed
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416926081852918490, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      propertyPath: FootstepAudioVolume
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 4416926081852918491, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
       value: 128
@@ -11418,6 +11430,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1274546142 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1305430910776050502, guid: a6b375337fc30db4fb5bfd6f97eb6aed, type: 3}
+  m_PrefabInstance: {fileID: 7152327955290101619}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1275321182
 GameObject:
   m_ObjectHideFlags: 0
@@ -12222,7 +12239,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 3df4f9edf73a0c840b50d3d2db219f3c, type: 2}
+  - {fileID: 2100000, guid: ce4d1c56fff98d546bd3ac271384296f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -17277,6 +17294,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   interactDistance: 3
+  interactIcon: {fileID: 1274546142}
 --- !u!114 &1837699307
 MonoBehaviour:
   m_ObjectHideFlags: 0
