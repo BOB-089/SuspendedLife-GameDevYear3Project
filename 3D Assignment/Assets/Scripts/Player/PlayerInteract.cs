@@ -5,25 +5,35 @@ public class PlayerInteract : MonoBehaviour
 {
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private GameObject interactIcon;
+    private HeldItemManager heldItemManager;
     private Camera mainCamera;
+    private Interactable interactable;
 
     private void Awake()
     {
+        heldItemManager = PlayerManager.Instance.HeldItemManager;
         mainCamera = Camera.main;
     }
 
     private void Update()
     {
+        interactable = null;
         Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
-        if (Physics.Raycast(ray, out RaycastHit objectHit, interactDistance))
+        if (Physics.Raycast(ray, out RaycastHit objectHit, interactDistance)) // make skip triggers
         {
-            if (objectHit.transform.TryGetComponent(out Interactable interactable)) // skip if is held item, or connect hand and item to screen
+            bool isHeldItem = heldItemManager.HasItem && objectHit.transform == heldItemManager.heldItem.transform;
+            if (!isHeldItem && objectHit.transform.TryGetComponent(out interactable))
             {
-                if (!interactIcon.activeSelf) { interactIcon.SetActive(true); }
-                if (Keyboard.current.eKey.wasPressedThisFrame) { interactable.Interact(); } // Maybe move to input system
+                interactIcon.SetActive(true);
                 return;
             }
         }
-        if (interactIcon.activeSelf) { interactIcon.SetActive(false); }
+        interactIcon.SetActive(false);
+    }
+
+    public void TryInteract()
+    {
+        if (interactable == null) return;
+        interactable.Interact();
     }
 }

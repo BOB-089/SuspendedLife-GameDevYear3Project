@@ -6,11 +6,13 @@ public class EmbedOnCollision : MonoBehaviour
     private Transform anchor;
     private bool stuck = false;
     private Transform lastStuckParent;
+    private HeldItemManager heldItemManager;
 
     private void Awake()
     {
         parentRB = GetComponentInParent<Rigidbody>();
         anchor = new GameObject("KnifeAnchor").transform;
+        heldItemManager = PlayerManager.Instance.HeldItemManager;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -28,6 +30,7 @@ public class EmbedOnCollision : MonoBehaviour
         anchor.rotation = parentRB.transform.rotation;
         anchor.SetParent(other.transform, true);
 
+        // use object on other - eg to deal its damage
         stuck = true;
         lastStuckParent = other.transform;
     }
@@ -35,7 +38,7 @@ public class EmbedOnCollision : MonoBehaviour
     private void LateUpdate()
     {
         if (!stuck) { return; }
-        if (PlayerManager.Instance.HeldItemManager.HasItem && parentRB == PlayerManager.Instance.HeldItemManager.heldItem.rb) { stuck = false; return; }
+        if (heldItemManager.HasItem && parentRB == heldItemManager.heldItem.rb) { stuck = false; return; }
         parentRB.transform.SetPositionAndRotation(anchor.position, anchor.rotation);
     }
 }
