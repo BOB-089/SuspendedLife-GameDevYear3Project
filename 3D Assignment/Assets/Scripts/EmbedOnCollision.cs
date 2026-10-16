@@ -3,31 +3,39 @@ using UnityEngine;
 public class EmbedOnCollision : MonoBehaviour
 {
     private Rigidbody parentRB;
+    private Transform anchor;
+    private bool stuck = false;
+    private Transform lastStuckParent;
 
     private void Awake()
     {
         parentRB = GetComponentInParent<Rigidbody>();
+        anchor = new GameObject("KnifeAnchor").transform;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.isTrigger) return;
-        if (parentRB.isKinematic) return;
-        if (parentRB.linearVelocity.magnitude < 1f) return;
+        if (other.isTrigger) { return; }
+        if (parentRB.isKinematic) { return; }
+        if (parentRB.linearVelocity.magnitude < 1f) { return; }
 
         parentRB.linearVelocity = Vector3.zero;
         parentRB.angularVelocity = Vector3.zero;
         parentRB.isKinematic = true;
 
-        // Preserve current world scale
-        Vector3 worldScale = parentRB.transform.lossyScale;
+        anchor.SetParent(null);
+        anchor.position = parentRB.transform.position;
+        anchor.rotation = parentRB.transform.rotation;
+        anchor.SetParent(other.transform, true);
 
-        parentRB.transform.SetParent(other.transform, true); // not working
+        stuck = true;
+        lastStuckParent = other.transform;
+    }
 
-        parentRB.transform.localScale = new Vector3(
-            1f / other.transform.lossyScale.x,
-            1f / other.transform.lossyScale.y,
-            1f / other.transform.lossyScale.z
-        );
+    private void LateUpdate()
+    {
+        if (!stuck) { return; }
+        if (PlayerManager.Instance.HeldItemManager.HasItem && parentRB == PlayerManager.Instance.HeldItemManager.heldItem.rb) { stuck = false; return; }
+        parentRB.transform.SetPositionAndRotation(anchor.position, anchor.rotation);
     }
 }

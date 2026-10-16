@@ -4,8 +4,9 @@ public class HeldItemManager : MonoBehaviour
 {
     [SerializeField] private Transform handAttachPoint;
     [SerializeField] private float throwForce = 5f;
-    private Holdable heldItem;
-    public bool HasItem => heldItem != null;
+
+    [HideInInspector] public Holdable heldItem;
+    [HideInInspector] public bool HasItem => heldItem != null;
     private Camera playerCamera;
 
     private void Start()
