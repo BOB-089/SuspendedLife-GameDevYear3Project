@@ -29,7 +29,7 @@ public class EmbedOnCollision : MonoBehaviour
         anchor.position = parentRB.transform.position;
         anchor.rotation = parentRB.transform.rotation;
         anchor.SetParent(other.transform, true);
-
+        parentRB.transform.SetPositionAndRotation(anchor.position, anchor.rotation);
         // use object on other - eg to deal its damage
         stuck = true;
         lastStuckParent = other.transform;

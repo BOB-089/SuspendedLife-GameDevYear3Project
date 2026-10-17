@@ -3,8 +3,9 @@ using UnityEngine;
 public class PlayerManager : MonoBehaviour
 {
     public static PlayerManager Instance { get; private set; }
-    public HeldItemManager HeldItemManager { get; private set; }
-    public PlayerInteract PlayerInteract { get; private set; }
+    [HideInInspector] public HeldItemManager HeldItemManager { get; private set; }
+    [HideInInspector] public PlayerInteract PlayerInteract { get; private set; }
+    [HideInInspector] public Animator Animator { get; private set; }
 
     private void Awake()
     {
@@ -16,5 +17,6 @@ public class PlayerManager : MonoBehaviour
         Instance = this;
         HeldItemManager = GetComponent<HeldItemManager>();
         PlayerInteract = GetComponent<PlayerInteract>();
+        Animator = GetComponentInChildren<Animator>();
     }
 }

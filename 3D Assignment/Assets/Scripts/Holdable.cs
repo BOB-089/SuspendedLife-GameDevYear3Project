@@ -6,7 +6,7 @@ public class Holdable : MonoBehaviour
     [SerializeField] public Transform attachPoint;
     [HideInInspector] public Rigidbody rb;
 
-    private void Awake()
+    public void Awake()
     {
         rb = GetComponent<Rigidbody>();
     }
