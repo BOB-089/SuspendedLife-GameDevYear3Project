@@ -8,7 +8,6 @@ public class DestructableManager : MonoBehaviour, IDamageable
     public void TakeDamage(int amount)
     {
         health -= amount;
-
         if (health <= 0)
         {
             Destroy();
