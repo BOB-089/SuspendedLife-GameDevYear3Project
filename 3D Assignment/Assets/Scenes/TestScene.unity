@@ -3625,11 +3625,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.1737182
+      value: 2.194156
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 39.98543
+      value: 40.015884
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3669,7 +3669,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430821, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: near clip plane
-      value: 0.101
+      value: 0.02
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430821, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: orthographic size
@@ -5564,7 +5564,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 779930928}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.25
   m_Speed: 4
@@ -5591,8 +5591,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c53a5a478747a2d4d9af641fbbb15ac0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DemonMovement
-  slowPercentPerDamage: 0.05
-  damageSlowDuration: 1
+  slowPercentPerDamage: 0.04
+  damageSlowDuration: 3
+  minSpeedMultiplier: 0.25
 --- !u!136 &779930934
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -5655,7 +5656,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b3f3a6cfb46efb42b2bc917e7692ff5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DemonManager
-  health: 100
+  health: 200
 --- !u!1 &784178259
 GameObject:
   m_ObjectHideFlags: 0
@@ -10368,7 +10369,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1322753380729825397, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: Lens.NearClipPlane
-      value: 0.101
+      value: 0.02
       objectReference: {fileID: 0}
     - target: {fileID: 1322753380729825397, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: m_StreamingVersion
@@ -10396,11 +10397,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8762286023885395322, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.1737182
+      value: 2.194156
       objectReference: {fileID: 0}
     - target: {fileID: 8762286023885395322, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 39.98543
+      value: 40.015884
       objectReference: {fileID: 0}
     - target: {fileID: 8762286023885395322, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: m_LocalRotation.w
