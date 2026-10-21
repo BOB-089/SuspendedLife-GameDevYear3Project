@@ -3669,7 +3669,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430821, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: near clip plane
-      value: 0.02
+      value: 0.075
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430821, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: orthographic size
@@ -10369,7 +10369,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1322753380729825397, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: Lens.NearClipPlane
-      value: 0.02
+      value: 0.075
       objectReference: {fileID: 0}
     - target: {fileID: 1322753380729825397, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: m_StreamingVersion
@@ -20612,10 +20612,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 758823159}
     m_Modifications:
-    - target: {fileID: 4350950399118233887, guid: a6b375337fc30db4fb5bfd6f97eb6aed, type: 3}
-      propertyPath: m_AdditionalShaderChannelsFlag
-      value: 25
-      objectReference: {fileID: 0}
     - target: {fileID: 4989902060390786215, guid: a6b375337fc30db4fb5bfd6f97eb6aed, type: 3}
       propertyPath: m_Pivot.x
       value: 0
