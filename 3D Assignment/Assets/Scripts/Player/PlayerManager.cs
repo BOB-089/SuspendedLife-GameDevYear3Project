@@ -1,11 +1,15 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerManager : MonoBehaviour
 {
     public static PlayerManager Instance { get; private set; }
     [HideInInspector] public HeldItemManager HeldItemManager { get; private set; }
     [HideInInspector] public PlayerInteract PlayerInteract { get; private set; }
+    [HideInInspector] public PlayerInput PlayerInput { get; private set; }
     [HideInInspector] public Animator Animator { get; private set; }
+    [HideInInspector] public ThirdPersonController PlayerController { get; private set; }
+    private CharacterController characterController;
 
     private void Awake()
     {
@@ -17,6 +21,25 @@ public class PlayerManager : MonoBehaviour
         Instance = this;
         HeldItemManager = GetComponent<HeldItemManager>();
         PlayerInteract = GetComponent<PlayerInteract>();
-        Animator = GetComponentInChildren<Animator>();
+        PlayerInput = GetComponent<PlayerInput>();
+        Animator = GetComponent<Animator>();
+        characterController = GetComponent<CharacterController>();
+        PlayerController = GetComponent<ThirdPersonController>();
+    }
+
+    public void DisablePlayerControls()
+    {
+        Animator.SetFloat("Speed", 0f);
+        Animator.SetFloat("MotionSpeed", 0f);
+        PlayerInput.enabled = false;
+        characterController.enabled = false;
+        PlayerController.enabled = false;
+    }
+
+    public void EnablePlayerControls()
+    {
+        PlayerInput.enabled = true;
+        characterController.enabled = true;
+        PlayerController.enabled = true;
     }
 }

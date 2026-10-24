@@ -386,4 +386,10 @@ public class ThirdPersonController : MonoBehaviour
             AudioSource.PlayClipAtPoint(LandingAudioClip, transform.TransformPoint(_controller.center), FootstepAudioVolume);
         }
     }
+
+    public void SetCameraRotation(Quaternion cameraRotation)
+    {
+        _cinemachineTargetYaw = cameraRotation.eulerAngles.y;
+        _cinemachineTargetPitch = cameraRotation.eulerAngles.x;
+    }
 }
