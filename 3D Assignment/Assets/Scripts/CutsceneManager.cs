@@ -22,7 +22,6 @@ public class CutsceneManager : MonoBehaviour
 
     public void EndCutscene()
     {
-        PlayerManager.Instance.PlayerController.SetCameraRotation(mainCamera.transform.rotation);
         PlayerManager.Instance.EnablePlayerControls();
         PlayerManager.Instance.HeldItemManager.EquipItem(heldItem);
     }
@@ -33,5 +32,6 @@ public class CutsceneManager : MonoBehaviour
         Vector3 lookDirection = mainCamera.transform.forward;
         lookDirection.y = 0f;
         player.rotation = Quaternion.LookRotation(lookDirection);
+        PlayerManager.Instance.PlayerController.SetCameraRotation(mainCamera.transform.rotation);
     }
 }

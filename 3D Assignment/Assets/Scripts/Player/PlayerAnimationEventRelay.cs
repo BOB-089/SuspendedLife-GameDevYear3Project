@@ -1,0 +1,14 @@
+using UnityEngine;
+
+public class PlayerAnimationEventRelay : MonoBehaviour
+{
+    private void OnFootstep(AnimationEvent animationEvent)
+    {
+        PlayerManager.Instance.PlayerController.OnFootstep(animationEvent);
+    }
+
+    private void OnLand(AnimationEvent animationEvent)
+    {
+        PlayerManager.Instance.PlayerController.OnLand(animationEvent);
+    }
+}

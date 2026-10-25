@@ -134,7 +134,8 @@ public class ThirdPersonController : MonoBehaviour
     {
         _cinemachineTargetYaw = CinemachineCameraTarget.transform.rotation.eulerAngles.y;
 
-        _hasAnimator = TryGetComponent(out _animator);
+        _animator = PlayerManager.Instance.Animator;
+        _hasAnimator = _animator != null;
         _controller = GetComponent<CharacterController>();
         _input = GetComponent<PlayerInputManager>();
 #if ENABLE_INPUT_SYSTEM
@@ -152,8 +153,6 @@ public class ThirdPersonController : MonoBehaviour
 
     private void Update()
     {
-        _hasAnimator = TryGetComponent(out _animator);
-
         JumpAndGravity();
         GroundedCheck();
         Move();
@@ -367,7 +366,7 @@ public class ThirdPersonController : MonoBehaviour
             GroundedRadius);
     }
 
-    private void OnFootstep(AnimationEvent animationEvent)
+    public void OnFootstep(AnimationEvent animationEvent) //steps made nowhere no player
     {
         if (animationEvent.animatorClipInfo.weight > 0.5f)
         {
@@ -379,9 +378,9 @@ public class ThirdPersonController : MonoBehaviour
         }
     }
 
-    private void OnLand(AnimationEvent animationEvent)
+    public void OnLand(AnimationEvent animationEvent)
     {
-        if (animationEvent.animatorClipInfo.weight > 0.5f)
+        if (animationEvent.animatorClipInfo.weight > 0.3f)
         {
             AudioSource.PlayClipAtPoint(LandingAudioClip, transform.TransformPoint(_controller.center), FootstepAudioVolume);
         }
@@ -391,5 +390,6 @@ public class ThirdPersonController : MonoBehaviour
     {
         _cinemachineTargetYaw = cameraRotation.eulerAngles.y;
         _cinemachineTargetPitch = cameraRotation.eulerAngles.x;
+        CinemachineCameraTarget.transform.rotation = Quaternion.Euler(_cinemachineTargetPitch + CameraAngleOverride,  _cinemachineTargetYaw, 0.0f);
     }
 }

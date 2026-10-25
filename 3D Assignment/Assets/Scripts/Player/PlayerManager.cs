@@ -22,7 +22,7 @@ public class PlayerManager : MonoBehaviour
         HeldItemManager = GetComponent<HeldItemManager>();
         PlayerInteract = GetComponent<PlayerInteract>();
         PlayerInput = GetComponent<PlayerInput>();
-        Animator = GetComponent<Animator>();
+        Animator = GetComponentInChildren<Animator>();
         characterController = GetComponent<CharacterController>();
         PlayerController = GetComponent<ThirdPersonController>();
     }
