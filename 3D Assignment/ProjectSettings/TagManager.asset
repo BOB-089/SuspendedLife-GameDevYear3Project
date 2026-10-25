@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - CinemachineTarget
+  - Demon
   layers:
   - Default
   - TransparentFX
@@ -17,7 +18,7 @@ TagManager:
   - PlayerBodyHidden
   - Interactable
   - Transparent
-  - 
+  - Demon
   - 
   - 
   - 
