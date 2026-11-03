@@ -2,3 +2,4 @@
 ////////// Figure out credits for unity movement script and player assets and materials
 Character animations © Mixamo (Adobe)
 Sliced Apple & Apples by Tsybe, licensed under the Sketchfab Free Standard License.
+"Furnished Cabin" by Johnny Kasapi
