@@ -30,6 +30,7 @@ public class SkyBoxEffects : MonoBehaviour
     {
         Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
         bool hitSomething = Physics.Raycast(ray, out RaycastHit hit, 1000f, visibleMask, QueryTriggerInteraction.Ignore);
+        if (hit.collider.CompareTag("Window")) { hitSomething = false; }
 
         float exposureTarget = hitSomething ? normalExposure : lookingAtSkyExposure;
         color.postExposure.value = Mathf.Lerp(color.postExposure.value, exposureTarget, Time.deltaTime * exposureSpeed);

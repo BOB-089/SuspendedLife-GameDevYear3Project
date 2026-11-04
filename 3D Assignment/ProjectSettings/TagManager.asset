@@ -6,6 +6,7 @@ TagManager:
   tags:
   - CinemachineTarget
   - Demon
+  - Window
   layers:
   - Default
   - TransparentFX
