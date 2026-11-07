@@ -12,6 +12,7 @@ public class CutsceneManager : MonoBehaviour
         player = PlayerManager.Instance.transform;
         mainCamera = Camera.main;
         offsetToCamera = player.position - mainCamera.transform.position;
+        Debug.Log(offsetToCamera);
     }
     public void StartCutscene()
     {
