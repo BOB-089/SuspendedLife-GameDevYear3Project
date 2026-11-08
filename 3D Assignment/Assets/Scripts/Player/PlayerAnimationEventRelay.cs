@@ -11,4 +11,9 @@ public class PlayerAnimationEventRelay : MonoBehaviour
     {
         PlayerManager.Instance.PlayerController.OnLand(animationEvent);
     }
+
+    private void OnThrow(AnimationEvent animationEvent)
+    {
+        PlayerManager.Instance.HeldItemManager.ThrowItem();
+    }
 }

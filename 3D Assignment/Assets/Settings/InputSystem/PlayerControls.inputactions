@@ -57,11 +57,11 @@
                     "id": "324fa337-f711-49ff-ab79-387e0ff5e21c",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "Hold(duration=0.5)",
+                    "interactions": "Hold(duration=0.2)",
                     "initialStateCheck": false
                 },
                 {
-                    "name": "StartThrow",
+                    "name": "ChargeThrow",
                     "type": "Button",
                     "id": "7bf5fbfd-d240-49cd-b7ae-35db3f0f1551",
                     "expectedControlType": "",
@@ -316,7 +316,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";KeyboardMouse",
-                    "action": "StartThrow",
+                    "action": "ChargeThrow",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -327,7 +327,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
-                    "action": "StartThrow",
+                    "action": "ChargeThrow",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

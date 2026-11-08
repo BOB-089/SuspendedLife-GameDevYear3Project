@@ -16,7 +16,6 @@ public class DynamicObstacle : MonoBehaviour
     public void Trigger()
     {
         if (triggered) return;
-        Debug.Log("triggered");
         triggered = true;
         animator.speed = 1f;
         animator.SetTrigger("Trigger");

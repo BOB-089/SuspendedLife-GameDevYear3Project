@@ -3,34 +3,35 @@ using UnityEngine;
 
 public class ContactWeapon : Holdable
 {
-    [SerializeField] private Collider hitbox;
     [SerializeField] private int damage = 10;
-    private bool canDealDamage;
-    private bool oneFrameAttack;
-    //animation
-    private Animator playerAnimator;
-
-    private new void Awake()
-    {
-        base.Awake();
-        playerAnimator = PlayerManager.Instance.Animator;
-    }
+    private bool canDealColliderDamage;
 
     public override void Use()
     {
-        playerAnimator.SetTrigger("SwingArmAttack");
+        PlayerManager.Instance.Animator.SetTrigger("SwingArmAttack");
     }
 
-    public void CanDealDamage() { canDealDamage = true; }
-    public void CanDealDamage(bool oneFrameAttack) { canDealDamage = true; if (oneFrameAttack) { this.oneFrameAttack = true; } }
-    public void CantDealDamage() { canDealDamage = false; }
-
-    private void OnTriggerStay(Collider other)
+    public void DealRayDamage()
     {
-        if (other.TryGetComponent(out IDamageable target))
-        {
-            if (canDealDamage) { target.TakeDamage(damage); canDealDamage = false; }
-        }
-        if (oneFrameAttack) { canDealDamage = false; oneFrameAttack = false; }
+        // SphereCast from camera
+    }
+
+    public void EnableColliderDamage()
+    {
+        canDealColliderDamage = true;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!canDealColliderDamage) return;
+        if (other.TryGetComponent(out IDamageable target)) { target.TakeDamage(damage); }
+        canDealColliderDamage = false;
+    }
+
+    private void OnCollisionEnter(Collision other)
+    {
+        if (!canDealColliderDamage) return;
+        if (other.collider.TryGetComponent(out IDamageable target)) { target.TakeDamage(damage); }
+        canDealColliderDamage = false;
     }
 }

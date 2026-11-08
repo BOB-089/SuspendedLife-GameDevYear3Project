@@ -4,10 +4,10 @@ public class HeldItemManager : MonoBehaviour
 {
     [SerializeField] private Transform handAttachPoint;
     [SerializeField] private float throwForce = 5f;
-
     [HideInInspector] public Holdable heldItem;
     [HideInInspector] public bool HasItem => heldItem != null;
     private Camera playerCamera;
+    private bool throwing = false;
 
     private void Start()
     {
@@ -27,7 +27,7 @@ public class HeldItemManager : MonoBehaviour
 
     public void DropItem()
     {
-        if (heldItem == null) { return; }
+        if (heldItem == null || throwing == true) { return; }
         heldItem.transform.SetParent(null);
         heldItem.rb.isKinematic = false;
         heldItem = null;
@@ -36,6 +36,13 @@ public class HeldItemManager : MonoBehaviour
     public void ChargeThrow()
     {
         // Show bar until it throws
+    }
+
+    public void StartThrowingItem()
+    {
+        if (heldItem == null || throwing == true) { return; }
+        throwing = true;
+        PlayerManager.Instance.Animator.SetTrigger("Throw");
     }
 
     public void ThrowItem()
@@ -47,8 +54,9 @@ public class HeldItemManager : MonoBehaviour
         Vector3 arc = Vector3.up * 0.4f;
         Vector3 throwDirection = ((targetPoint - heldItem.transform.position) + arc).normalized;
         heldItem.rb.linearVelocity += throwDirection * throwForce;
-        // Animation
+        heldItem.GetComponentInChildren<ContactWeapon>()?.EnableColliderDamage();
         heldItem = null;
+        throwing = false;
     }
 
     public void UseItem()

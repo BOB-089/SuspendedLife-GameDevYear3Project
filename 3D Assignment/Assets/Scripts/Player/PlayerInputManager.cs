@@ -54,14 +54,14 @@ public class PlayerInputManager : MonoBehaviour
         PlayerManager.Instance.HeldItemManager.DropItem();
     }
 
-    public void OnThrowStart()
+    public void OnChargeThrow()
     {
         PlayerManager.Instance.HeldItemManager.ChargeThrow();
     }
 
     public void OnThrow()
     {
-        PlayerManager.Instance.HeldItemManager.ThrowItem();
+        PlayerManager.Instance.HeldItemManager.StartThrowingItem();
     }
 
     public void OnUse()

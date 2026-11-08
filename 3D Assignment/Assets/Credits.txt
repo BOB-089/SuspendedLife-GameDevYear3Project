@@ -1,5 +1,6 @@
 <a href="https://www.flaticon.com/free-icons/hand-cursor" title="hand cursor icons">Hand cursor icons created by Magnific - Flaticon</a>
 ////////// Figure out credits for unity movement script and player assets and materials
 Character animations © Mixamo (Adobe)
+"Human Throwing Animations FREE" by Kevin Iglesias (https://itch.io)
 Sliced Apple & Apples by Tsybe, licensed under the Sketchfab Free Standard License.
 "Furnished Cabin" by Johnny Kasapi

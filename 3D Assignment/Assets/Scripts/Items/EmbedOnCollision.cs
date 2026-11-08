@@ -31,7 +31,6 @@ public class EmbedOnCollision : MonoBehaviour
         anchor.rotation = parentRB.transform.rotation;
         anchor.SetParent(other.transform, true);
         parentRB.transform.SetPositionAndRotation(anchor.position, anchor.rotation);
-        contactWeapon.CanDealDamage(oneFrameAttack: true);
         stuck = true;
         lastStuckParent = other.transform;
     }

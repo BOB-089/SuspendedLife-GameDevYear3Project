@@ -54,7 +54,7 @@ GameObject:
   - component: {fileID: 2086479976641407830}
   - component: {fileID: 1097677464198407402}
   - component: {fileID: 4242849947660179997}
-  - component: {fileID: 8009145552430584392}
+  - component: {fileID: 4294249567622719999}
   m_Layer: 0
   m_Name: Apple Slice 3
   m_TagString: Untagged
@@ -198,7 +198,7 @@ MonoBehaviour:
   onInteracted:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &8009145552430584392
+--- !u!114 &4294249567622719999
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -207,11 +207,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2247967797182740554}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55f355f36cd0297438a7fee10ed77d6e, type: 3}
+  m_Script: {fileID: 11500000, guid: 78514ae51babdee499a62b670e4e4726, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Holdable
-  attachPoint: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
+  attachPoint: {fileID: 272450004905485434}
   rb: {fileID: 0}
+  damage: 1
 --- !u!1 &2331876030390606785
 GameObject:
   m_ObjectHideFlags: 0
@@ -226,7 +227,7 @@ GameObject:
   - component: {fileID: 7578769239342710923}
   - component: {fileID: 6216072701952059597}
   - component: {fileID: 3595177059634595475}
-  - component: {fileID: 1244148853947372719}
+  - component: {fileID: 1989735006365793419}
   m_Layer: 0
   m_Name: Apple Slice 4
   m_TagString: Untagged
@@ -370,7 +371,7 @@ MonoBehaviour:
   onInteracted:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1244148853947372719
+--- !u!114 &1989735006365793419
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -379,11 +380,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2331876030390606785}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55f355f36cd0297438a7fee10ed77d6e, type: 3}
+  m_Script: {fileID: 11500000, guid: 78514ae51babdee499a62b670e4e4726, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Holdable
-  attachPoint: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
+  attachPoint: {fileID: 5570116446261643414}
   rb: {fileID: 0}
+  damage: 1
 --- !u!1 &2770472371982028684
 GameObject:
   m_ObjectHideFlags: 0
@@ -398,7 +400,7 @@ GameObject:
   - component: {fileID: 2855742071512421779}
   - component: {fileID: 319689722913109130}
   - component: {fileID: 6813237819306881981}
-  - component: {fileID: 3188120259107961618}
+  - component: {fileID: 3041647869556300055}
   m_Layer: 0
   m_Name: Apple Slice 1
   m_TagString: Untagged
@@ -542,7 +544,7 @@ MonoBehaviour:
   onInteracted:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &3188120259107961618
+--- !u!114 &3041647869556300055
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -551,11 +553,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2770472371982028684}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55f355f36cd0297438a7fee10ed77d6e, type: 3}
+  m_Script: {fileID: 11500000, guid: 78514ae51babdee499a62b670e4e4726, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Holdable
-  attachPoint: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
+  attachPoint: {fileID: 1267957125702807028}
   rb: {fileID: 0}
+  damage: 1
 --- !u!1 &3098867347201105171
 GameObject:
   m_ObjectHideFlags: 0
@@ -570,7 +573,7 @@ GameObject:
   - component: {fileID: 5063454921371562522}
   - component: {fileID: 549875109864251018}
   - component: {fileID: 3236304510174515371}
-  - component: {fileID: 2502844286425924749}
+  - component: {fileID: 6760590464614085792}
   m_Layer: 0
   m_Name: Apple Slice 8
   m_TagString: Untagged
@@ -714,7 +717,7 @@ MonoBehaviour:
   onInteracted:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &2502844286425924749
+--- !u!114 &6760590464614085792
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -723,11 +726,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 3098867347201105171}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55f355f36cd0297438a7fee10ed77d6e, type: 3}
+  m_Script: {fileID: 11500000, guid: 78514ae51babdee499a62b670e4e4726, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Holdable
-  attachPoint: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
+  attachPoint: {fileID: 2849165770554417289}
   rb: {fileID: 0}
+  damage: 1
 --- !u!1 &4069229716448345990
 GameObject:
   m_ObjectHideFlags: 0
@@ -898,7 +902,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55f355f36cd0297438a7fee10ed77d6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Holdable
-  attachPoint: {fileID: 0}
+  attachPoint: {fileID: 1617744736431179056}
   rb: {fileID: 0}
 --- !u!1 &5494003831230942081
 GameObject:
@@ -914,7 +918,7 @@ GameObject:
   - component: {fileID: 1967306677699376694}
   - component: {fileID: 1091671902536163387}
   - component: {fileID: 5257184293888306604}
-  - component: {fileID: 5714406027534788459}
+  - component: {fileID: 6130305904897173883}
   m_Layer: 0
   m_Name: Apple Slice 2
   m_TagString: Untagged
@@ -1058,7 +1062,7 @@ MonoBehaviour:
   onInteracted:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &5714406027534788459
+--- !u!114 &6130305904897173883
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1067,11 +1071,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 5494003831230942081}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55f355f36cd0297438a7fee10ed77d6e, type: 3}
+  m_Script: {fileID: 11500000, guid: 78514ae51babdee499a62b670e4e4726, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Holdable
-  attachPoint: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
+  attachPoint: {fileID: 2059706594928011031}
   rb: {fileID: 0}
+  damage: 1
 --- !u!1 &5936695067776371033
 GameObject:
   m_ObjectHideFlags: 0
@@ -1245,7 +1250,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 3235885556293078198}
   rb: {fileID: 0}
-  hitbox: {fileID: 943081644945630059}
   damage: 2
 --- !u!114 &8220784722767497121
 MonoBehaviour:
@@ -1275,7 +1279,7 @@ GameObject:
   - component: {fileID: 4035657046755550122}
   - component: {fileID: 7323350896049079896}
   - component: {fileID: 6952159705277579324}
-  - component: {fileID: 2140948449711952173}
+  - component: {fileID: 8867240265464557303}
   m_Layer: 0
   m_Name: Apple Slice 7
   m_TagString: Untagged
@@ -1419,7 +1423,7 @@ MonoBehaviour:
   onInteracted:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &2140948449711952173
+--- !u!114 &8867240265464557303
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1428,11 +1432,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 6207183832846143566}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55f355f36cd0297438a7fee10ed77d6e, type: 3}
+  m_Script: {fileID: 11500000, guid: 78514ae51babdee499a62b670e4e4726, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Holdable
-  attachPoint: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
+  attachPoint: {fileID: 6123045933087731126}
   rb: {fileID: 0}
+  damage: 1
 --- !u!1 &7160071903958040144
 GameObject:
   m_ObjectHideFlags: 0
@@ -1447,7 +1452,7 @@ GameObject:
   - component: {fileID: 6442897288752977565}
   - component: {fileID: 4436239899361418816}
   - component: {fileID: 4324301843559607998}
-  - component: {fileID: 3369291773717316226}
+  - component: {fileID: 4691667990900729827}
   m_Layer: 0
   m_Name: Apple Slice 5
   m_TagString: Untagged
@@ -1591,7 +1596,7 @@ MonoBehaviour:
   onInteracted:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &3369291773717316226
+--- !u!114 &4691667990900729827
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1600,11 +1605,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 7160071903958040144}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55f355f36cd0297438a7fee10ed77d6e, type: 3}
+  m_Script: {fileID: 11500000, guid: 78514ae51babdee499a62b670e4e4726, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Holdable
-  attachPoint: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
+  attachPoint: {fileID: 3499198938900285239}
   rb: {fileID: 0}
+  damage: 1
 --- !u!1 &8195124516914558147
 GameObject:
   m_ObjectHideFlags: 0
@@ -1619,7 +1625,7 @@ GameObject:
   - component: {fileID: 2258756606854843055}
   - component: {fileID: 2105772505254039345}
   - component: {fileID: 1389519718811456294}
-  - component: {fileID: 6116611225041077802}
+  - component: {fileID: 6772905602580196626}
   m_Layer: 0
   m_Name: Apple Slice 6
   m_TagString: Untagged
@@ -1763,7 +1769,7 @@ MonoBehaviour:
   onInteracted:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &6116611225041077802
+--- !u!114 &6772905602580196626
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1772,8 +1778,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8195124516914558147}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55f355f36cd0297438a7fee10ed77d6e, type: 3}
+  m_Script: {fileID: 11500000, guid: 78514ae51babdee499a62b670e4e4726, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Holdable
-  attachPoint: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
+  attachPoint: {fileID: 2863371131117944760}
   rb: {fileID: 0}
+  damage: 1
