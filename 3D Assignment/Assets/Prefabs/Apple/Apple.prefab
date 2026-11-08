@@ -212,7 +212,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 272450004905485434}
   rb: {fileID: 0}
-  damage: 1
+  attackDamage: 1
+  impactDamage: 1
+  attackDistance: 2
 --- !u!1 &2331876030390606785
 GameObject:
   m_ObjectHideFlags: 0
@@ -385,7 +387,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 5570116446261643414}
   rb: {fileID: 0}
-  damage: 1
+  attackDamage: 1
+  impactDamage: 1
+  attackDistance: 2
 --- !u!1 &2770472371982028684
 GameObject:
   m_ObjectHideFlags: 0
@@ -558,7 +562,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 1267957125702807028}
   rb: {fileID: 0}
-  damage: 1
+  attackDamage: 1
+  impactDamage: 1
+  attackDistance: 2
 --- !u!1 &3098867347201105171
 GameObject:
   m_ObjectHideFlags: 0
@@ -731,7 +737,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 2849165770554417289}
   rb: {fileID: 0}
-  damage: 1
+  attackDamage: 1
+  impactDamage: 1
+  attackDistance: 2
 --- !u!1 &4069229716448345990
 GameObject:
   m_ObjectHideFlags: 0
@@ -1076,7 +1084,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 2059706594928011031}
   rb: {fileID: 0}
-  damage: 1
+  attackDamage: 1
+  impactDamage: 1
+  attackDistance: 2
 --- !u!1 &5936695067776371033
 GameObject:
   m_ObjectHideFlags: 0
@@ -1250,7 +1260,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 3235885556293078198}
   rb: {fileID: 0}
-  damage: 2
+  attackDamage: 2
+  impactDamage: 2
+  attackDistance: 2
 --- !u!114 &8220784722767497121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1437,7 +1449,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 6123045933087731126}
   rb: {fileID: 0}
-  damage: 1
+  attackDamage: 1
+  impactDamage: 1
+  attackDistance: 2
 --- !u!1 &7160071903958040144
 GameObject:
   m_ObjectHideFlags: 0
@@ -1610,7 +1624,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 3499198938900285239}
   rb: {fileID: 0}
-  damage: 1
+  attackDamage: 1
+  impactDamage: 1
+  attackDistance: 2
 --- !u!1 &8195124516914558147
 GameObject:
   m_ObjectHideFlags: 0
@@ -1783,4 +1799,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 2863371131117944760}
   rb: {fileID: 0}
-  damage: 1
+  attackDamage: 1
+  impactDamage: 1
+  attackDistance: 2

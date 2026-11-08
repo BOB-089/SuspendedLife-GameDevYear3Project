@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class ContactWeapon : Holdable
 {
-    [SerializeField] private int damage = 10;
+    [SerializeField] private int attackDamage = 10;
+    [SerializeField] private int impactDamage = 3;
     [SerializeField] private float attackDistance = 2f;
     private GameObject attackIcon;
     private HeldItemManager heldItemManager;
@@ -20,7 +21,7 @@ public class ContactWeapon : Holdable
 
     private void Update()
     {
-        if (heldItemManager.heldItem == null) { attackIcon.SetActive(false); }
+        if (heldItemManager.heldItem == null) { attackIcon.SetActive(false); return; }
         if (heldItemManager.heldItem != this) { return; }
         damageable = null;
         Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
@@ -43,7 +44,7 @@ public class ContactWeapon : Holdable
     public void DealRayDamage()
     {
         if (damageable == null) return;
-        damageable.TakeDamage(damage);
+        damageable.TakeDamage(attackDamage);
     }
 
     public void EnableColliderDamage()
@@ -51,17 +52,10 @@ public class ContactWeapon : Holdable
         canDealColliderDamage = true;
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (!canDealColliderDamage) return;
-        if (other.TryGetComponent(out IDamageable target)) { target.TakeDamage(damage); }
-        canDealColliderDamage = false;
-    }
-
     private void OnCollisionEnter(Collision other)
     {
         if (!canDealColliderDamage) return;
-        if (other.collider.TryGetComponent(out IDamageable target)) { target.TakeDamage(damage); }
+        if (other.collider.TryGetComponent(out IDamageable target)) { target.TakeDamage(impactDamage); }
         canDealColliderDamage = false;
     }
 }
