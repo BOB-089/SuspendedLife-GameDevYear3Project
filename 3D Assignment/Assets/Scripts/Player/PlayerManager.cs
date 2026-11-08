@@ -8,7 +8,7 @@ public class PlayerManager : MonoBehaviour
     [HideInInspector] public PlayerInteract PlayerInteract { get; private set; }
     [HideInInspector] public PlayerInput PlayerInput { get; private set; }
     [HideInInspector] public Animator Animator { get; private set; }
-    [HideInInspector] public ThirdPersonController PlayerController { get; private set; }
+    [HideInInspector] public PlayerController PlayerController { get; private set; }
     [field: SerializeField] public GameObject AttackIcon { get; private set; }
     private CharacterController characterController;
 
@@ -25,7 +25,7 @@ public class PlayerManager : MonoBehaviour
         PlayerInput = GetComponent<PlayerInput>();
         Animator = GetComponentInChildren<Animator>();
         characterController = GetComponent<CharacterController>();
-        PlayerController = GetComponent<ThirdPersonController>();
+        PlayerController = GetComponent<PlayerController>();
     }
 
     public void DisablePlayerControls()

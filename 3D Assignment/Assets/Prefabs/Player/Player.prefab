@@ -1379,6 +1379,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c51e6edde4e30b4891942fd1504235c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  <AttackIcon>k__BackingField: {fileID: 0}
 --- !u!114 &5188077754646607007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1406,12 +1407,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab9f020867f9a114f9b784b170a653a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  interactDistance: 2
+  interactDistance: 1.75
   interactRadius: 0.1
   interactIcon: {fileID: 0}
-  interactableMask:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!1 &4523139366846529165
 GameObject:
   m_ObjectHideFlags: 0
