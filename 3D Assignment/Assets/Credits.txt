@@ -1,4 +1,5 @@
 <a href="https://www.flaticon.com/free-icons/hand-cursor" title="hand cursor icons">Hand cursor icons created by Magnific - Flaticon</a>
+Target icon by IYAHICON, sourced from Magnific
 ////////// Figure out credits for unity movement script and player assets and materials
 Character animations © Mixamo (Adobe)
 "Human Throwing Animations FREE" by Kevin Iglesias (https://itch.io)

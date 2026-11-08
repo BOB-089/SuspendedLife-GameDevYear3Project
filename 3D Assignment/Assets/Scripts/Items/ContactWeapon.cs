@@ -1,10 +1,39 @@
-using GLTFast.Schema;
 using UnityEngine;
 
 public class ContactWeapon : Holdable
 {
     [SerializeField] private int damage = 10;
+    [SerializeField] private float attackDistance = 2f;
+    private GameObject attackIcon;
+    private HeldItemManager heldItemManager;
+    private Camera mainCamera;
+    private IDamageable damageable;
     private bool canDealColliderDamage;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        attackIcon = PlayerManager.Instance.AttackIcon;
+        heldItemManager = PlayerManager.Instance.HeldItemManager;
+        mainCamera = Camera.main;
+    }
+
+    private void Update()
+    {
+        if (heldItemManager.heldItem == null) { attackIcon.SetActive(false); }
+        if (heldItemManager.heldItem != this) { return; }
+        damageable = null;
+        Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
+        if (Physics.Raycast(ray, out RaycastHit objectHit, attackDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        {
+            if (objectHit.transform.TryGetComponent<IDamageable>(out damageable))
+            {
+                attackIcon.SetActive(true);
+                return;
+            }
+        }
+        attackIcon.SetActive(false);
+    }
 
     public override void Use()
     {
@@ -13,7 +42,8 @@ public class ContactWeapon : Holdable
 
     public void DealRayDamage()
     {
-        // SphereCast from camera
+        if (damageable == null) return;
+        damageable.TakeDamage(damage);
     }
 
     public void EnableColliderDamage()

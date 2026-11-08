@@ -6,7 +6,8 @@ public class PlayerInteract : MonoBehaviour
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private float interactRadius = 0.1f;
     [SerializeField] private GameObject interactIcon;
-    [SerializeField] private LayerMask interactableMask;
+    private LayerMask interactableMask;
+    private LayerMask interactionBlockerMask;
     private HeldItemManager heldItemManager;
     private Camera mainCamera;
     private Interactable interactable;
@@ -16,19 +17,27 @@ public class PlayerInteract : MonoBehaviour
         heldItemManager = PlayerManager.Instance.HeldItemManager;
         mainCamera = Camera.main;
         interactableMask = LayerMask.GetMask("Interactable");
+        interactionBlockerMask = ~LayerMask.GetMask("Player");
     }
 
     private void Update()
     {
         interactable = null;
         Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
-        if (Physics.SphereCast(ray, interactRadius, out RaycastHit objectHit, interactDistance, interactableMask, QueryTriggerInteraction.Ignore))
+        if (Physics.SphereCast(ray, interactRadius, out RaycastHit interactableHit, interactDistance, interactableMask, QueryTriggerInteraction.Ignore))
         {
-            bool isHeldItem = heldItemManager.HasItem && objectHit.transform == heldItemManager.heldItem.transform;
-            if (!isHeldItem && objectHit.transform.TryGetComponent(out interactable))
+            Vector3 direction = interactableHit.collider.bounds.center - mainCamera.transform.position;
+            if (Physics.Raycast(mainCamera.transform.position, direction.normalized, out RaycastHit colliderHit, interactDistance, interactionBlockerMask, QueryTriggerInteraction.Ignore))
             {
-                interactIcon.SetActive(true);
-                return;
+                if (colliderHit.collider == interactableHit.collider)
+                {
+                    bool isHeldItem = heldItemManager.HasItem && interactableHit.transform == heldItemManager.heldItem.transform;
+                    if (!isHeldItem && interactableHit.transform.TryGetComponent(out interactable))
+                    {
+                        interactIcon.SetActive(!PlayerManager.Instance.AttackIcon.activeSelf);
+                        return;
+                    }
+                }
             }
         }
         interactIcon.SetActive(false);

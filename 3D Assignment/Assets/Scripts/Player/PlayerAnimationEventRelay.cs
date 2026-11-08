@@ -16,4 +16,12 @@ public class PlayerAnimationEventRelay : MonoBehaviour
     {
         PlayerManager.Instance.HeldItemManager.ThrowItem();
     }
+
+    private void DealWeaponDamage()
+    {
+        if (PlayerManager.Instance.HeldItemManager.heldItem is ContactWeapon weapon)
+        {
+            weapon.DealRayDamage();
+        }
+    }
 }
