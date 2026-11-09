@@ -24,19 +24,18 @@ public class PlayerController : MonoBehaviour
     public AudioClip[] FootstepAudioClips;
     [Range(0, 1)] public float FootstepAudioVolume = 0.5f;
 
-    [Space(10)]
+    [Header("Jump")]
     [Tooltip("Should the player be able to jump")]
     [SerializeField] private bool canJump = false;
     [Tooltip("The height the player can jump")]
     public float JumpHeight = 1.2f;
     [Tooltip("The character uses its own gravity value. The engine default is -9.81f")]
     public float Gravity = -15.0f;
-
-    [Space(10)]
     [Tooltip("Time required to pass before being able to jump again. Set to 0f to instantly jump again")]
     public float JumpTimeout = 0.50f;
     [Tooltip("Time required to pass before entering the fall state. Useful for walking down stairs")]
     public float FallTimeout = 0.15f;
+
     [Header("Player Grounded")]
     [Tooltip("If the character is grounded or not. Not part of the CharacterController built in grounded check")]
     public bool Grounded = true;
@@ -46,6 +45,18 @@ public class PlayerController : MonoBehaviour
     public float GroundedRadius = 0.28f;
     [Tooltip("What layers the character uses as ground")]
     public LayerMask GroundLayers;
+
+    [Header("Crouch")]
+    [Tooltip("Should the player be able to crouch")]
+    [SerializeField] private bool canCrouch = true;
+    [SerializeField] private float crouchForwardOffset = 0.2f;
+    private float _currentCenterZ = 0f;
+    [SerializeField] private float crouchHeight = 1f;
+    [SerializeField] private float standingHeight = 2f;
+    private float _currentHeight;
+    [Tooltip("How fast the player crouches and uncrouches")]
+    [SerializeField] private float crouchSpeed = 10f;
+    private bool _isCrouching;
 
     [Header("Cinemachine")]
     [Tooltip("The follow target set in the Cinemachine Virtual Camera that the camera will follow")]
@@ -131,12 +142,14 @@ public class PlayerController : MonoBehaviour
         // reset our timeouts on start
         _jumpTimeoutDelta = JumpTimeout;
         _fallTimeoutDelta = FallTimeout;
+        _currentHeight = standingHeight;
     }
 
     private void Update()
     {
-        JumpAndGravity();
         GroundedCheck();
+        Crouch();
+        JumpAndGravity();
         Move();
     }
 
@@ -188,6 +201,7 @@ public class PlayerController : MonoBehaviour
     {
         // set target speed based on move speed, sprint speed and if sprint is pressed
         float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
+        if (_isCrouching) { targetSpeed = 0f; }
         // a simplistic acceleration and deceleration designed to be easy to remove, replace, or iterate upon
         // note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
         // if there is no input, set the target speed to 0
@@ -290,6 +304,19 @@ public class PlayerController : MonoBehaviour
         {
             _verticalVelocity += Gravity * Time.deltaTime;
         }
+    }
+
+    private void Crouch()
+    {
+        if (!canCrouch) return;
+        _isCrouching = _input.crouch;
+        if (_hasAnimator) { _animator.SetBool("Crouching", _isCrouching); }
+        float targetHeight = _isCrouching ? crouchHeight : standingHeight;
+        float targetCenterZ = _isCrouching ? crouchForwardOffset : 0f;
+        _currentHeight = Mathf.Lerp(_currentHeight, targetHeight, crouchSpeed * Time.deltaTime);
+        _currentCenterZ = Mathf.Lerp(_currentCenterZ,  targetCenterZ, crouchSpeed * Time.deltaTime);
+        _controller.height = _currentHeight;
+        _controller.center = new Vector3(_controller.center.x, _currentHeight * 0.5f,  _currentCenterZ);
     }
 
     private static float ClampAngle(float lfAngle, float lfMin, float lfMax)

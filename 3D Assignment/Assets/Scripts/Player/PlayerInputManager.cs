@@ -8,6 +8,7 @@ public class PlayerInputManager : MonoBehaviour
     public Vector2 look;
     public bool jump;
     public bool sprint;
+    public bool crouch;
 
     [Header("Settings")]
     public bool cursorLocked = true;
@@ -67,5 +68,10 @@ public class PlayerInputManager : MonoBehaviour
     public void OnUse()
     {
         PlayerManager.Instance.HeldItemManager.UseItem();
+    }
+
+    public void OnCrouch()
+    {
+        crouch = !crouch;
     }
 }
