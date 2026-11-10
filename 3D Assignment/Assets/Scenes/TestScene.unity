@@ -235,8 +235,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 942005284}
   rb: {fileID: 0}
-  hitbox: {fileID: 1095579655}
-  damage: 10
+  attackDamage: 10
+  impactDamage: 3
+  attackDistance: 2
 --- !u!43 &32474323
 Mesh:
   m_ObjectHideFlags: 0
@@ -734,31 +735,31 @@ PrefabInstance:
       objectReference: {fileID: 113056688}
     - target: {fileID: 3321594355298094402, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.01160717
+      value: 0.040598154
       objectReference: {fileID: 0}
     - target: {fileID: 3321594355298094402, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.6963975
+      value: 1.682481
       objectReference: {fileID: 0}
     - target: {fileID: 3321594355298094402, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.038318634
+      value: 0.05249405
       objectReference: {fileID: 0}
     - target: {fileID: 3321594355298094402, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9993487
+      value: 0.99990016
       objectReference: {fileID: 0}
     - target: {fileID: 3321594355298094402, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.0019739594
+      value: 0.009665962
       objectReference: {fileID: 0}
     - target: {fileID: 3321594355298094402, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.035172492
+      value: 0.009854081
       objectReference: {fileID: 0}
     - target: {fileID: 3321594355298094402, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.007831508
+      value: -0.0030366275
       objectReference: {fileID: 0}
     - target: {fileID: 3893294197879345259, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3720,31 +3721,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.821607
+      value: 2.7694018
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.1963975
+      value: 2.182481
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 36.327682
+      value: 36.313507
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.035172492
+      value: -0.009854081
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.007831508
+      value: -0.0030366275
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9993487
+      value: 0.99990016
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.0019739594
+      value: -0.009665962
       objectReference: {fileID: 0}
     - target: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -5033,7 +5034,7 @@ MonoBehaviour:
   onTriggered:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2027667380}
+      - m_Target: {fileID: 1064357405}
         m_TargetAssemblyTypeName: MonologueManager, Assembly-CSharp
         m_MethodName: SetText
         m_Mode: 5
@@ -5409,7 +5410,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1997635479}
+  - {fileID: 1064357404}
   - {fileID: 1361387498}
   - {fileID: 1682519229}
   - {fileID: 696623420}
@@ -8331,6 +8332,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1916254882}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1064357403
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1064357404}
+  - component: {fileID: 1064357405}
+  m_Layer: 0
+  m_Name: SceneManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1064357404
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064357403}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 2.39473, y: 0.5, z: 32.19707}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 758823159}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1064357405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064357403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26b917b7a83169b468860de175aa93ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  monologueText: {fileID: 113056688}
 --- !u!43 &1071922771
 Mesh:
   m_ObjectHideFlags: 0
@@ -9550,6 +9596,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66fdfe748568db74dbd90187c6bb8970, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Knife
+  damage: 10
 --- !u!1 &1112107826
 GameObject:
   m_ObjectHideFlags: 0
@@ -12541,7 +12588,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 2027667380}
+      - m_Target: {fileID: 1064357405}
         m_TargetAssemblyTypeName: MonologueManager, Assembly-CSharp
         m_MethodName: SetText
         m_Mode: 5
@@ -18905,37 +18952,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &1997635478
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1997635479}
-  m_Layer: 0
-  m_Name: SceneManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1997635479
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1997635478}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.39473, y: 0.5, z: 32.19707}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 758823159}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2008569685
 GameObject:
   m_ObjectHideFlags: 0
@@ -19391,17 +19407,6 @@ MonoBehaviour:
   requiresFocus: 0
   focusTarget: {fileID: 0}
   focusThreshold: 0.8
---- !u!114 &2027667380 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2758256822827909734, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
-  m_PrefabInstance: {fileID: 69062143}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26b917b7a83169b468860de175aa93ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!1 &2066165138
 GameObject:
   m_ObjectHideFlags: 0
