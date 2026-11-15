@@ -13,6 +13,7 @@ public class SkyBoxEffects : MonoBehaviour
     private Camera mainCamera;
     private int visibleMask;
     private ColorAdjustments color;
+    private bool exposureMessagePlayed;
 
     private void Awake()
     {
@@ -34,5 +35,11 @@ public class SkyBoxEffects : MonoBehaviour
 
         float exposureTarget = hitSomething ? normalExposure : lookingAtSkyExposure;
         color.postExposure.value = Mathf.Lerp(color.postExposure.value, exposureTarget, Time.deltaTime * exposureSpeed);
+
+        if (!exposureMessagePlayed && color.postExposure.value >= 2f)
+        {
+            exposureMessagePlayed = true;
+            MonologueManager.Instance.SetText("God it's bright...");
+        }
     }
 }
