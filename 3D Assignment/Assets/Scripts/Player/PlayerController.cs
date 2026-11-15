@@ -232,8 +232,11 @@ public class PlayerController : MonoBehaviour
             // If moving backwards face opposite of movement.
             float visualRotation = _targetRotation;
             if (_input.move.y < 0f) { visualRotation += 180f; }
-            float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, visualRotation, ref _rotationVelocity, RotationSmoothTime);
+            // Prevent large turns from rotating behind the player
+            float angleDifference = Mathf.DeltaAngle(transform.eulerAngles.y, visualRotation);
+            if (Mathf.Abs(angleDifference) > 100f) { visualRotation = _cinemachineTargetYaw; }
             // rotate to face input direction relative to camera position
+            float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, visualRotation, ref _rotationVelocity, RotationSmoothTime);
             transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
         }
         Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;
