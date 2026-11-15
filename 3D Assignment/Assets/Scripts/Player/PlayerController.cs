@@ -190,8 +190,16 @@ public class PlayerController : MonoBehaviour
             _cinemachineTargetYaw += _input.look.x * deltaTimeMultiplier;
             _cinemachineTargetPitch += _input.look.y * deltaTimeMultiplier;
         }
-        // clamp our rotations so our values are limited 360 degrees
-        _cinemachineTargetYaw = ClampAngle(_cinemachineTargetYaw, float.MinValue, float.MaxValue);
+
+        if (_isCrouching)
+        {
+            _cinemachineTargetYaw = Mathf.Clamp(_cinemachineTargetYaw, transform.eulerAngles.y - freeLookLimit, transform.eulerAngles.y + freeLookLimit);
+        }
+        else
+        {
+            // clamp our rotations so our values are limited 360 degrees
+            _cinemachineTargetYaw = ClampAngle( _cinemachineTargetYaw, float.MinValue, float.MaxValue);
+        }
         _cinemachineTargetPitch = ClampAngle(_cinemachineTargetPitch, pitchBottomClamp, pitchTopClamp);
         // Cinemachine will follow this target
         CinemachineCameraTarget.transform.rotation = Quaternion.Euler(_cinemachineTargetPitch + CameraAngleOverride, _cinemachineTargetYaw, 0.0f);
@@ -199,9 +207,9 @@ public class PlayerController : MonoBehaviour
 
     private void Move()
     {
+        if (_isCrouching) { return; }
         // set target speed based on move speed, sprint speed and if sprint is pressed
         float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
-        if (_isCrouching) { targetSpeed = 0f; }
         // a simplistic acceleration and deceleration designed to be easy to remove, replace, or iterate upon
         // note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
         // if there is no input, set the target speed to 0
