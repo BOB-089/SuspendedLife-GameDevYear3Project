@@ -4,15 +4,18 @@ public class DynamicObstacle : MonoBehaviour
 {
     [SerializeField] private bool canToggle;
     [SerializeField] private GameObject impactCollider;
-    [SerializeField] private float impactDamage = 0f;
+    //[SerializeField] private float impactDamage = 0f;
+    [SerializeField] private string stateAnimation;
     [SerializeField] private float transitionSpeed = 1f;
-    private bool triggered = false;
+    [SerializeField] private bool triggered = false;
     private float targetState;
+    private float currentState;
 
     private Animator animator;
+
     private bool IsMoving()
     {
-        if (canToggle) { return Mathf.Abs(animator.GetFloat("State") - targetState) > 0.01f; }
+        if (canToggle) { return Mathf.Abs(currentState - targetState) > 0.01f; }
         return animator.speed > 0f;
     }
 
@@ -21,14 +24,24 @@ public class DynamicObstacle : MonoBehaviour
         animator = GetComponent<Animator>();
         ChildTriggerListener listener = impactCollider.AddComponent<ChildTriggerListener>();
         listener.obstacle = this;
+
+        if (canToggle)
+        {
+            if (string.IsNullOrEmpty(stateAnimation)) { Debug.LogError($"{name} requires a state animation."); }
+            if (triggered) { currentState = 1f; targetState = 1f; }
+            else { currentState = 0f; targetState = 0f; }
+            animator.Play(stateAnimation, 0, currentState);
+            animator.speed = 0f;
+        }
     }
 
     private void Update()
     {
         if (canToggle)
         {
-            float currentState = animator.GetFloat("State");
-            animator.SetFloat("State", Mathf.MoveTowards(currentState, targetState, transitionSpeed * Time.deltaTime));
+            currentState = Mathf.MoveTowards(currentState, targetState, transitionSpeed * Time.deltaTime);
+            animator.Play(stateAnimation, 0, currentState);
+            animator.speed = 0f;
         }
     }
 
@@ -61,7 +74,7 @@ public class DynamicObstacle : MonoBehaviour
         }
         else 
         { 
-            if (canToggle) { targetState = animator.GetFloat("State"); }
+            if (canToggle) { targetState = currentState; }
             else { animator.speed = 0f; }
         }
     }
