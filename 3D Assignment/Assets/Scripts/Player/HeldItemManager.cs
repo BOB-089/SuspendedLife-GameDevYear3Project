@@ -23,7 +23,6 @@ public class HeldItemManager : MonoBehaviour
         heldItem.transform.SetParent(handAttachPoint);
         heldItem.transform.localPosition = Vector3.zero;
         heldItem.transform.localRotation = Quaternion.identity;
-        Debug.Log(-heldItem.attachPoint.localPosition);
         heldItem.transform.localRotation = Quaternion.Inverse(heldItem.attachPoint.localRotation);
         heldItem.transform.localPosition = -(heldItem.transform.localRotation * heldItem.attachPoint.localPosition);
     }

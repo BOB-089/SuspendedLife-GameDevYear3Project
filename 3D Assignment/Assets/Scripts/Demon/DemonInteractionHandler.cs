@@ -2,28 +2,76 @@ using UnityEngine;
 
 public class DemonInteractionHandler : MonoBehaviour
 {
-    private void OnTriggerEnter()
+    [SerializeField] private GameObject fireEffect;
+    [SerializeField] private float throwForce = 10f;
+    [SerializeField] private float holdableLevitateSpeed = 1f;
+    [SerializeField] private float holdableLevitateHeight = 2f;
+
+    private Holdable holdable;
+    private HoldableState holdableState = HoldableState.None;
+    private enum HoldableState { None, Levitating, Throwing }
+
+    private void Update()
     {
-        // figure out what was touched
+        switch (holdableState)
+        {
+            case HoldableState.Levitating: LevitateHoldable(); break;
+            case HoldableState.Throwing: ThrowHoldable(); break;
+        }
     }
 
-    private void HandlePlayerInteraction()
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player")) { HandlePlayerInteraction(PlayerManager.Instance); return; }
+
+        DynamicObstacle obstacle = other.GetComponent<DynamicObstacle>();
+        if (obstacle != null) { HandleDynamicObstacleInteraction(obstacle); return; }
+
+        Holdable holdable = other.GetComponent<Holdable>();
+        if (holdable != null) { HandleHoldableInteraction(holdable); return; }
+    }
+
+    private void HandlePlayerInteraction(PlayerManager player)
     {
         //playerCollisions - start event / burn / scare / hit
     }
 
-    private void HandleDynamicObstacleInteraction()
+    private void HandleDynamicObstacleInteraction(DynamicObstacle obstacle)
     {
         //DynamicObstacles - destroy / reset - onfire?
     }
 
-    private void HandleHoldableInteraction()
+    private void HandleHoldableInteraction(Holdable holdable)
     {
-        //Throw other holdables / on fire
+        if (holdableState != HoldableState.None) return;
+        this.holdable = holdable;
+        holdable.rb.isKinematic = true;
+        holdableState = HoldableState.Levitating;
     }
 
-    private void HandleDecorativeInteraction()
+    private void LevitateHoldable()
     {
-        //Destroy decorative interactables / throw them on fire
+        Vector3 targetPosition = new Vector3(holdable.transform.position.x, holdableLevitateHeight, holdable.transform.position.z);
+        holdable.transform.position = Vector3.MoveTowards(holdable.transform.position, targetPosition, holdableLevitateSpeed * Time.deltaTime);
+        if (Vector3.Distance(holdable.transform.position, targetPosition) < 0.05f) { holdableState = HoldableState.Throwing; }
+    }
+
+    private void ThrowHoldable()
+    {
+        holdable.rb.isKinematic = false;
+        holdable.rb.linearVelocity = Vector3.zero;
+        holdable.rb.angularVelocity = Vector3.zero;
+        GameObject fire = Instantiate(fireEffect, holdable.transform.position, Quaternion.identity);
+        fire.transform.SetParent(holdable.transform);
+        Vector3 playerCenter = PlayerManager.Instance.CharacterController.bounds.center;
+        Vector3 direction = (playerCenter - holdable.transform.position).normalized;
+        holdable.rb.AddForce(direction * throwForce, ForceMode.Impulse);
+        holdableState = HoldableState.None;
+        holdable = null;
+    }
+
+    private void DestroyHoldable(Holdable holdable)
+    {
+        // TODO decide if certain holdables should have a chance of being destroyed
     }
 }
