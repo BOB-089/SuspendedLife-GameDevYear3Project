@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MirrorBounce : MonoBehaviour
+public class MirrorCameraController : MonoBehaviour
 {
     [SerializeField] private Transform playerCamera;
     [SerializeField] private Transform mirror;

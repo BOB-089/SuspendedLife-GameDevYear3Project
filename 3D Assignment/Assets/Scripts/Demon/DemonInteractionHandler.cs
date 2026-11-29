@@ -51,6 +51,7 @@ public class DemonInteractionHandler : MonoBehaviour
 
     private void LevitateHoldable()
     {
+        if (holdable == null) { return; }
         Vector3 targetPosition = new Vector3(holdable.transform.position.x, holdableLevitateHeight, holdable.transform.position.z);
         holdable.transform.position = Vector3.MoveTowards(holdable.transform.position, targetPosition, holdableLevitateSpeed * Time.deltaTime);
         if (Vector3.Distance(holdable.transform.position, targetPosition) < 0.05f) { holdableState = HoldableState.Throwing; }

@@ -56,7 +56,7 @@ GameObject:
   - component: {fileID: 4242849947660179997}
   - component: {fileID: 4294249567622719999}
   m_Layer: 0
-  m_Name: Apple Slice 3
+  m_Name: Slice (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -231,7 +231,7 @@ GameObject:
   - component: {fileID: 3595177059634595475}
   - component: {fileID: 1989735006365793419}
   m_Layer: 0
-  m_Name: Apple Slice 4
+  m_Name: Slice (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -406,7 +406,7 @@ GameObject:
   - component: {fileID: 6813237819306881981}
   - component: {fileID: 3041647869556300055}
   m_Layer: 0
-  m_Name: Apple Slice 1
+  m_Name: Slice (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -581,7 +581,7 @@ GameObject:
   - component: {fileID: 3236304510174515371}
   - component: {fileID: 6760590464614085792}
   m_Layer: 0
-  m_Name: Apple Slice 8
+  m_Name: Slice (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -756,7 +756,7 @@ GameObject:
   - component: {fileID: 4009395892012561152}
   - component: {fileID: 401260986199330075}
   m_Layer: 0
-  m_Name: Apple Pip
+  m_Name: Pip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -928,7 +928,7 @@ GameObject:
   - component: {fileID: 5257184293888306604}
   - component: {fileID: 6130305904897173883}
   m_Layer: 0
-  m_Name: Apple Slice 2
+  m_Name: Slice (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1098,8 +1098,8 @@ GameObject:
   - component: {fileID: 3235885556293078198}
   - component: {fileID: 1514679926205247398}
   - component: {fileID: 5189107549550711640}
-  - component: {fileID: 8986807471004241960}
   - component: {fileID: 943081644945630059}
+  - component: {fileID: 8986807471004241960}
   - component: {fileID: 3005451523529678514}
   - component: {fileID: 1112968737441157653}
   - component: {fileID: 8220784722767497121}
@@ -1183,6 +1183,27 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!135 &943081644945630059
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5936695067776371033}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.098
+  m_Center: {x: 0, y: 0.09, z: 0}
 --- !u!54 &8986807471004241960
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1210,27 +1231,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 2
---- !u!135 &943081644945630059
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5936695067776371033}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.098
-  m_Center: {x: 0, y: 0.09, z: 0}
 --- !u!114 &3005451523529678514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1277,6 +1277,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AppleManager
   health: 10
   debris: {fileID: 1061254233761555938}
+  breakOnCollision: 0
+  minBreakVelocity: 3.5
 --- !u!1 &6207183832846143566
 GameObject:
   m_ObjectHideFlags: 0
@@ -1293,7 +1295,7 @@ GameObject:
   - component: {fileID: 6952159705277579324}
   - component: {fileID: 8867240265464557303}
   m_Layer: 0
-  m_Name: Apple Slice 7
+  m_Name: Slice (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1468,7 +1470,7 @@ GameObject:
   - component: {fileID: 4324301843559607998}
   - component: {fileID: 4691667990900729827}
   m_Layer: 0
-  m_Name: Apple Slice 5
+  m_Name: Slice (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1643,7 +1645,7 @@ GameObject:
   - component: {fileID: 1389519718811456294}
   - component: {fileID: 6772905602580196626}
   m_Layer: 0
-  m_Name: Apple Slice 6
+  m_Name: Slice (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

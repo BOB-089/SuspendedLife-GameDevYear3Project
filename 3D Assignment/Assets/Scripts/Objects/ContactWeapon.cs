@@ -45,6 +45,7 @@ public class ContactWeapon : Holdable
     {
         if (damageable == null) return;
         damageable.TakeDamage(attackDamage);
+        if (TryGetComponent(out Destructible destructible) && destructible.breakOnCollision) { destructible.Destroy(); }
     }
 
     public void EnableColliderDamage()
