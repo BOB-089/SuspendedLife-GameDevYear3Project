@@ -64,6 +64,7 @@ public class DemonInteractionHandler : MonoBehaviour
         holdable.rb.angularVelocity = Vector3.zero;
         GameObject fire = Instantiate(fireEffect, holdable.transform.position, Quaternion.identity);
         fire.transform.SetParent(holdable.transform);
+        if (holdable.TryGetComponent<ContactWeapon>(out ContactWeapon weapon)) { weapon.EnableColliderDamage(); } // TODO Replace with fire collision damage
         Vector3 playerCenter = PlayerManager.Instance.CharacterController.bounds.center;
         Vector3 direction = (playerCenter - holdable.transform.position).normalized;
         holdable.rb.AddForce(direction * throwForce, ForceMode.Impulse);

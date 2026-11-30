@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerManager : MonoBehaviour
+public class PlayerManager : DamageableCharacter
 {
     public static PlayerManager Instance { get; private set; }
     [HideInInspector] public HeldItemManager HeldItemManager { get; private set; }
@@ -40,5 +40,20 @@ public class PlayerManager : MonoBehaviour
         PlayerInput.enabled = true;
         CharacterController.enabled = true;
         PlayerController.enabled = true;
+    }
+
+    protected override void UpdateMovementSpeed()
+    {
+        PlayerController.ApplySpeedReduction(currentSpeedReduction);
+    }
+
+    protected override void OnDamaged(int damage)
+    {
+        // TODO blood overlay
+    }
+
+    protected override void Die()
+    {
+        // TODO
     }
 }

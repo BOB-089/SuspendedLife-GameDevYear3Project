@@ -260,6 +260,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 991674501}
     m_Modifications:
     - target: {fileID: 2814250398890685434, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      propertyPath: damageSlowDuration
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2814250398890685434, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: <AttackIcon>k__BackingField
       value: 
       objectReference: {fileID: 876373589}
@@ -1639,8 +1643,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c53a5a478747a2d4d9af641fbbb15ac0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DemonMovement
-  slowPercentPerDamage: 0.04
-  damageSlowDuration: 3
   minSpeedMultiplier: 0.25
   searchTime: 10
   searchRadius: 3
@@ -1707,6 +1709,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DemonManager
   health: 200
+  damagedParticles: {fileID: 0}
+  slowPercentPerDamage: 0.05
+  damageSlowDuration: 3
 --- !u!1 &802483154
 GameObject:
   m_ObjectHideFlags: 0

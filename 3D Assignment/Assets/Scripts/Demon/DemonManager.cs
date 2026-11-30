@@ -1,8 +1,7 @@
 using UnityEngine;
 
-public class DemonManager : MonoBehaviour, IDamageable
+public class DemonManager : DamageableCharacter
 {
-    [SerializeField] private int health = 100;
     [HideInInspector] public DemonMovement Movement { get; private set; }
 
     private void Awake()
@@ -10,15 +9,8 @@ public class DemonManager : MonoBehaviour, IDamageable
         Movement = GetComponent<DemonMovement>();
     }
 
-    public void TakeDamage(int damage)
+    protected override void UpdateMovementSpeed()
     {
-        health -= damage;
-        Movement.ApplySlow(damage);
-        if (health <= 0) { Die(); }
-    }
-
-    private void Die()
-    {
-        gameObject.SetActive(false);
+        Movement.ApplySpeedReduction(currentSpeedReduction);
     }
 }

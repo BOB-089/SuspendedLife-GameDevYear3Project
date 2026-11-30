@@ -4,10 +4,7 @@ using UnityEngine.AI;
 
 public class DemonMovement : MonoBehaviour
 {
-    [SerializeField, Range(0f, 1f)] private float slowPercentPerDamage = 0.05f;
-    [SerializeField] private float damageSlowDuration = 3f;
     [SerializeField, Range(0f, 1f)] private float minSpeedMultiplier = 0.25f;
-    private float currentSpeedReduction;
     private float baseSpeed;
     private NavMeshAgent agent;
     private Transform player;
@@ -24,6 +21,11 @@ public class DemonMovement : MonoBehaviour
         player = PlayerManager.Instance.transform;
         agent = GetComponent<NavMeshAgent>();
         baseSpeed = agent.speed;
+    }
+
+    public void ApplySpeedReduction(float currentSpeedReduction)
+    {
+        agent.speed = Mathf.Max(baseSpeed * minSpeedMultiplier, baseSpeed - currentSpeedReduction);
     }
 
     private void Update()
@@ -73,21 +75,5 @@ public class DemonMovement : MonoBehaviour
             Vector3 searchPoint = lastKnownPlayerPosition + new Vector3(searchOffset.x, 0f, searchOffset.y);
             if (NavMesh.SamplePosition(searchPoint, out NavMeshHit hit, 1f, NavMesh.AllAreas)) { agent.SetDestination(hit.position); }
         }
-    }
-
-    public void ApplySlow(float damage)
-    {
-        float speedReduction = damage * slowPercentPerDamage * baseSpeed;
-        currentSpeedReduction += speedReduction;
-        agent.speed = Mathf.Max(baseSpeed * minSpeedMultiplier, baseSpeed - currentSpeedReduction);
-        StartCoroutine(RemoveSlowAfterDuration(speedReduction));
-    }
-
-    private IEnumerator RemoveSlowAfterDuration(float speedReduction)
-    {
-        yield return new WaitForSeconds(damageSlowDuration);
-        currentSpeedReduction -= speedReduction;
-        currentSpeedReduction = Mathf.Max(0f, currentSpeedReduction);
-        agent.speed = Mathf.Max(baseSpeed * minSpeedMultiplier, baseSpeed - currentSpeedReduction);
     }
 }

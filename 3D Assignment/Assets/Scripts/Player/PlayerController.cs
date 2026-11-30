@@ -14,6 +14,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveSpeed = 2.0f;
     [Tooltip("Sprint speed of the character in m/s")]
     [SerializeField] private float sprintSpeed = 5.335f;
+    [Tooltip("Decides how low the move and sprint speed can be set due to effects, eg damage slow")]
+    [SerializeField, Range(0f, 1f)] private float minSpeedMultiplier = 0.25f;
     [Tooltip("How fast the character turns to face movement direction")]
     [Range(0.0f, 0.3f)]
     [SerializeField] private float rotationSmoothTime = 0.12f;
@@ -80,6 +82,8 @@ public class PlayerController : MonoBehaviour
 
     // player
     private float speed;
+    private float baseMoveSpeed;
+    private float baseSprintSpeed;
     private float animationBlend;
     private float targetRotation = 0.0f;
     private float rotationVelocity;
@@ -140,10 +144,11 @@ public class PlayerController : MonoBehaviour
 			Debug.LogError( "Starter Assets package is missing dependencies. Please use Tools/Starter Assets/Reinstall Dependencies to fix it");
 #endif
         AssignAnimationIDs();
-        // reset our timeouts on start
         jumpTimeoutDelta = jumpTimeout;
         fallTimeoutDelta = fallTimeout;
         currentHeight = standingHeight;
+        baseMoveSpeed = moveSpeed;
+        baseSprintSpeed = sprintSpeed;
     }
 
     private void Update()
@@ -204,6 +209,12 @@ public class PlayerController : MonoBehaviour
         cinemachineTargetPitch = ClampAngle(cinemachineTargetPitch, pitchBottomClamp, pitchTopClamp);
         // Cinemachine will follow this target
         cinemachineCameraTarget.transform.rotation = Quaternion.Euler(cinemachineTargetPitch + cameraAngleOverride, cinemachineTargetYaw, 0.0f);
+    }
+
+    public void ApplySpeedReduction(float currentSpeedReduction)
+    {
+        moveSpeed = Mathf.Max(baseMoveSpeed * minSpeedMultiplier, baseMoveSpeed - currentSpeedReduction);
+        sprintSpeed = Mathf.Max(baseSprintSpeed * minSpeedMultiplier, baseSprintSpeed - currentSpeedReduction);
     }
 
     private void Move()
@@ -312,10 +323,7 @@ public class PlayerController : MonoBehaviour
             input.jump = false;
         }
         // apply gravity over time if under terminal (multiply by delta time twice to linearly speed up over time)
-        if (verticalVelocity < terminalVelocity)
-        {
-            verticalVelocity += gravity * Time.deltaTime;
-        }
+        if (verticalVelocity < terminalVelocity) { verticalVelocity += gravity * Time.deltaTime; }
     }
 
     private void Crouch()
