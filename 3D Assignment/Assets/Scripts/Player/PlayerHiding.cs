@@ -4,7 +4,7 @@ public class PlayerHiding : MonoBehaviour
 {
     private PlayerController playerController;
 
-    [HideInInspector] public bool inHidingSpot;
+    private bool inHidingSpot;
     [HideInInspector] public bool hiding;
 
     void Start()
