@@ -26,9 +26,11 @@ public class DemonMovement : MonoBehaviour
 
     private DemonState demonState = DemonState.ChasingPlayer;
     private enum DemonState { ChasingPlayer, FollowingPath, SearchingForPlayer, Recovering }
+    private DemonManager demonManager;
 
     private void Awake()
     {
+        demonManager = GetComponent<DemonManager>();
         player = PlayerManager.Instance.transform;
         agent = GetComponent<NavMeshAgent>();
         baseSpeed = agent.speed;
@@ -95,7 +97,7 @@ public class DemonMovement : MonoBehaviour
         if (searchTimer <= 0f)
         {
             demonState = DemonState.ChasingPlayer;
-            gameObject.SetActive(false); // TODO add effects and sounds
+            demonManager.Despawn();
             return;
         }
 
