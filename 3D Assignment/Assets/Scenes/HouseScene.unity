@@ -124,6 +124,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5623437545123330776, guid: 5258d7addef0bc441be6bc4153dfe9ab, type: 3}
   m_PrefabInstance: {fileID: 4026752181447941929}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &26107064 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5686218358742046780, guid: a6b375337fc30db4fb5bfd6f97eb6aed, type: 3}
+  m_PrefabInstance: {fileID: 7152327955290101619}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &68390385
 GameObject:
   m_ObjectHideFlags: 0
@@ -339,6 +350,10 @@ PrefabInstance:
       propertyPath: standingHeight
       value: 1.7
       objectReference: {fileID: 0}
+    - target: {fileID: 2814250398890685434, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      propertyPath: bloodOverlay
+      value: 
+      objectReference: {fileID: 26107064}
     - target: {fileID: 2814250398890685434, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: damageSlowDuration
       value: 0.5

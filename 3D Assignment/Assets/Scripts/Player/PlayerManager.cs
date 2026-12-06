@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class PlayerManager : DamageableCharacter
 {
@@ -12,6 +14,9 @@ public class PlayerManager : DamageableCharacter
     [HideInInspector] public CharacterController CharacterController { get; private set; }
     [HideInInspector] public PlayerHiding PlayerHiding { get; private set; }
     [field: SerializeField] public GameObject AttackIcon { get; private set; }
+
+    [SerializeField] private Image bloodOverlay;
+    [SerializeField] private float bloodAlphaPerDamage = 0.02f;
 
     private void Awake()
     {
@@ -49,11 +54,20 @@ public class PlayerManager : DamageableCharacter
 
     protected override void OnDamaged(int damage)
     {
-        // TODO blood overlay
+        Color color = bloodOverlay.color;
+        color.a = Mathf.Clamp01(color.a + damage * bloodAlphaPerDamage);
+        bloodOverlay.color = color;
+    }
+
+    private void Update()
+    {
+        Color color = bloodOverlay.color;
+        color.a = Mathf.MoveTowards(color.a, 0f, Time.deltaTime * 0.2f);
+        bloodOverlay.color = color;
     }
 
     protected override void Die()
     {
-        // TODO
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
