@@ -5,10 +5,12 @@ public abstract class DamageableCharacter : MonoBehaviour, IDamageable
 {
     [SerializeField] protected int health = 100;
     [SerializeField] protected GameObject damagedParticles;
-    [SerializeField] protected float slowPercentPerDamage = 0.05f;
+    [SerializeField, Range(0f, 1f)] private float minSpeedMultiplier = 0.25f;
+    [SerializeField] protected float slowPercentPerDamage = 0.025f;
     [SerializeField] protected float damageSlowDuration = 3f;
 
-    protected float currentSpeedReduction;
+    private float currentSlowPercent;
+    protected float speedMultiplier;
 
     public void TakeDamage(int damage)
     {
@@ -20,18 +22,29 @@ public abstract class DamageableCharacter : MonoBehaviour, IDamageable
 
     protected virtual void Die() { gameObject.SetActive(false); }
 
-    protected virtual void ApplySlow(int damage)
+    protected void ApplySlow(int damage)
     {
-        float speedReduction = damage * slowPercentPerDamage;
-        currentSpeedReduction += speedReduction;
+        float slowPercentage = damage * slowPercentPerDamage;
+        currentSlowPercent += slowPercentage;
+        speedMultiplier = Mathf.Max(minSpeedMultiplier, 1f - currentSlowPercent);
         UpdateMovementSpeed();
-        StartCoroutine(RemoveSlowAfterDuration(speedReduction));
+        StartCoroutine(RemoveSlowAfterDuration(slowPercentage));
     }
-    private IEnumerator RemoveSlowAfterDuration(float speedReduction)
+
+    public void ApplySlow(float slowPercentage)
+    {
+        currentSlowPercent += slowPercentage;
+        speedMultiplier = Mathf.Max(minSpeedMultiplier, 1f - currentSlowPercent);
+        UpdateMovementSpeed();
+        StartCoroutine(RemoveSlowAfterDuration(slowPercentage));
+    }
+
+    private IEnumerator RemoveSlowAfterDuration(float slowPercentage)
     {
         yield return new WaitForSeconds(damageSlowDuration);
-        currentSpeedReduction -= speedReduction;
-        currentSpeedReduction = Mathf.Max(0f, currentSpeedReduction);
+        currentSlowPercent -= slowPercentage;
+        currentSlowPercent = Mathf.Max(0f, currentSlowPercent);
+        speedMultiplier = Mathf.Max(minSpeedMultiplier, 1f - currentSlowPercent);
         UpdateMovementSpeed();
     }
 

@@ -11,6 +11,6 @@ public class DemonManager : DamageableCharacter
 
     protected override void UpdateMovementSpeed()
     {
-        Movement.ApplySpeedReduction(currentSpeedReduction);
+        Movement.ApplySpeedMultiplier(speedMultiplier);
     }
 }

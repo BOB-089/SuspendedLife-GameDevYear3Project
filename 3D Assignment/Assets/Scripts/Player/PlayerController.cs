@@ -14,8 +14,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveSpeed = 2.0f;
     [Tooltip("Sprint speed of the character in m/s")]
     [SerializeField] private float sprintSpeed = 5.335f;
-    [Tooltip("Decides how low the move and sprint speed can be set due to effects, eg damage slow")]
-    [SerializeField, Range(0f, 1f)] private float minSpeedMultiplier = 0.25f;
     [Tooltip("How fast the character turns to face movement direction")]
     [Range(0.0f, 0.3f)]
     [SerializeField] private float rotationSmoothTime = 0.12f;
@@ -211,10 +209,10 @@ public class PlayerController : MonoBehaviour
         cinemachineCameraTarget.transform.rotation = Quaternion.Euler(cinemachineTargetPitch + cameraAngleOverride, cinemachineTargetYaw, 0.0f);
     }
 
-    public void ApplySpeedReduction(float currentSpeedReduction)
+    public void ApplySpeedMultiplier(float speedMultiplier)
     {
-        moveSpeed = Mathf.Max(baseMoveSpeed * minSpeedMultiplier, baseMoveSpeed - currentSpeedReduction);
-        sprintSpeed = Mathf.Max(baseSprintSpeed * minSpeedMultiplier, baseSprintSpeed - currentSpeedReduction);
+        moveSpeed = baseMoveSpeed * speedMultiplier;
+        sprintSpeed = baseSprintSpeed * speedMultiplier;
     }
 
     private void Move()

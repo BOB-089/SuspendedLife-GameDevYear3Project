@@ -2,14 +2,21 @@ using UnityEngine;
 
 public class DemonInteractionHandler : MonoBehaviour
 {
+    [SerializeField] private int damage = 25;
     [SerializeField] private GameObject fireEffect;
     [SerializeField] private float throwForce = 10f;
     [SerializeField] private float holdableLevitateSpeed = 1f;
     [SerializeField] private float holdableLevitateHeight = 2f;
 
+    private DemonManager demonManager;
     private Holdable holdable;
     private HoldableState holdableState = HoldableState.None;
     private enum HoldableState { None, Levitating, Throwing }
+
+    private void Start()
+    {
+        demonManager = GetComponentInParent<DemonManager>();
+    }
 
     private void Update()
     {
@@ -34,6 +41,8 @@ public class DemonInteractionHandler : MonoBehaviour
     private void HandlePlayerInteraction(PlayerManager player)
     {
         //playerCollisions - start event / burn / scare / hit
+        player.TakeDamage(damage);
+        demonManager.ApplySlow(0.5f);
     }
 
     private void HandleDynamicObstacleInteraction(DynamicObstacle obstacle)
@@ -51,7 +60,7 @@ public class DemonInteractionHandler : MonoBehaviour
 
     private void LevitateHoldable()
     {
-        if (holdable == null) { return; }
+        if (holdable == null) { holdableState = HoldableState.None; return; }
         Vector3 targetPosition = new Vector3(holdable.transform.position.x, holdableLevitateHeight, holdable.transform.position.z);
         holdable.transform.position = Vector3.MoveTowards(holdable.transform.position, targetPosition, holdableLevitateSpeed * Time.deltaTime);
         if (Vector3.Distance(holdable.transform.position, targetPosition) < 0.05f) { holdableState = HoldableState.Throwing; }

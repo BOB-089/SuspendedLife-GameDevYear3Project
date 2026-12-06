@@ -44,7 +44,7 @@ public class PlayerManager : DamageableCharacter
 
     protected override void UpdateMovementSpeed()
     {
-        PlayerController.ApplySpeedReduction(currentSpeedReduction);
+        PlayerController.ApplySpeedMultiplier(speedMultiplier);
     }
 
     protected override void OnDamaged(int damage)

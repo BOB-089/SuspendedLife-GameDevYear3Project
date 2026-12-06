@@ -6,7 +6,6 @@ public class DemonMovement : MonoBehaviour
 {
     private NavMeshAgent agent;
     private Transform player;
-    [SerializeField, Range(0f, 1f)] private float minSpeedMultiplier = 0.25f;
     private float baseSpeed;
     [SerializeField] private float maxRepathDelay = 0.5f;
     [SerializeField] private float minRepathDelay = 0f;
@@ -30,9 +29,9 @@ public class DemonMovement : MonoBehaviour
         baseSpeed = agent.speed;
     }
 
-    public void ApplySpeedReduction(float currentSpeedReduction)
+    public void ApplySpeedMultiplier(float speedMultiplier)
     {
-        agent.speed = Mathf.Max(baseSpeed * minSpeedMultiplier, baseSpeed - currentSpeedReduction);
+        agent.speed = baseSpeed * speedMultiplier;
     }
 
     private void Update()
@@ -82,7 +81,6 @@ public class DemonMovement : MonoBehaviour
 
     private void SearchForPlayer()
     {
-        Debug.Log("Searching");
         if (HasLineOfSight()) { demonState = DemonState.ChasingPlayer; return; }
         searchTimer -= Time.deltaTime;
         if (searchTimer <= 0f)
