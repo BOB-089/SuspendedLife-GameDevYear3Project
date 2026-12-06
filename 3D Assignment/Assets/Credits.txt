@@ -1,12 +1,13 @@
 <a href="https://www.flaticon.com/free-icons/hand-cursor" title="hand cursor icons">Hand cursor icons created by Magnific - Flaticon</a>
-Target icon by IYAHICON, sourced from Magnific
-////////// Figure out credits for unity movement script and player assets and materials
-Some character animations from Mixamo (Adobe)
-"Human Throwing Animations FREE" by Kevin Iglesias from itch.io
+Target icon by IYAHICON, sourced from Magnific.
+////////// Figure out credits for unity movement script and player assets and materials.
+Some character animations from Mixamo (Adobe).
+"Human Throwing Animations FREE" by Kevin Iglesias from itch.io.
 "Sliced Apple & Apples" by Tsybe, licensed under the Sketchfab Free Standard License.
 "Simple Kitchen Knife" by trashbinkr, licensed under the Sketchfab Free Standard License.
 "Frying Pan" by mehmetkiran, licensed under the Sketchfab Free Standard License.
-"Furnished Cabin" by Johnny Kasapi from Unity AssetStore
-"Businessman character Free low-poly 3D model" by adam127 from cgtrader
- "Light Switch On" by DRAGON-STUDIO from pixabay
- "Modular Tableware & Kitchenware Pack" by Contemplator, licensed under the Sketchfab Free Standard License.
+"Furnished Cabin" by Johnny Kasapi from Unity AssetStore.
+"Businessman character Free low-poly 3D model" by adam127 from cgtrader.
+"Light Switch On" by DRAGON-STUDIO from pixabay.
+"Modular Tableware & Kitchenware Pack" by Contemplator, licensed under the Sketchfab Free Standard License.
+"Angel" by Just8, licensed under the Sketchfab Free Standard License.
