@@ -2215,6 +2215,7 @@ MonoBehaviour:
   loseSightDelay: 0.2
   searchRadius: 3
   searchTime: 10
+  hidingEvadeChance: 0.8
 --- !u!136 &779930934
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -2467,13 +2468,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 904460546}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.398, y: 1.0898, z: -3.565}
+  m_LocalRotation: {x: -0, y: -0.3754654, z: -0, w: 0.9268364}
+  m_LocalPosition: {x: -4.718521, y: 1.0898, z: -3.831254}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1197289214}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -44.106, z: 0}
 --- !u!114 &904460548
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2506,8 +2507,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5367299, y: 1.001888, z: 1.6074623}
-  m_Center: {x: 0.16836494, y: -0.4490559, z: -0.52873117}
+  m_Size: {x: 0.6623919, y: 1.3892813, z: 0.67169386}
+  m_Center: {x: -0.055446398, y: -0.2553593, z: -0.6001202}
 --- !u!43 &982789249
 Mesh:
   m_ObjectHideFlags: 0
@@ -3279,6 +3280,8 @@ MonoBehaviour:
   damage: 25
   fireEffect: {fileID: 583657601614432791, guid: 3bf5fc8a95124f145972254867ffc9db, type: 3}
   throwForce: 10
+  throwCooldown: 5
+  throwChance: 0.7
   holdableLevitateSpeed: 0.25
   holdableLevitateHeight: 2
 --- !u!1 &1195231485
