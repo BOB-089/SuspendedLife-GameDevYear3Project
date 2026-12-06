@@ -32,7 +32,8 @@ public class PlayerInteract : MonoBehaviour
                 if (colliderHit.collider == interactableHit.collider)
                 {
                     bool isHeldItem = heldItemManager.HasItem && interactableHit.transform == heldItemManager.heldItem.transform;
-                    if (!isHeldItem && interactableHit.transform.TryGetComponent(out interactable))
+                    bool isHoldDisabled = interactableHit.transform.TryGetComponent(out Holdable holdable) && !holdable.isHoldable;
+                    if (!isHeldItem && !isHoldDisabled && interactableHit.transform.TryGetComponent(out interactable))
                     {
                         interactIcon.SetActive(!PlayerManager.Instance.AttackIcon.activeSelf);
                         return;

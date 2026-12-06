@@ -4,6 +4,7 @@ using UnityEngine;
 public class Holdable : MonoBehaviour
 {
     [SerializeField] public Transform attachPoint;
+    [SerializeField] public bool isHoldable = true;
     [HideInInspector] public Rigidbody rb;
 
     protected virtual void Awake()

@@ -16,7 +16,7 @@ public class HeldItemManager : MonoBehaviour
 
     public void EquipItem(Holdable item)
     {
-        if (item == null) { return; }
+        if (item == null || !item.isHoldable) { return; }
         if (heldItem != null) { DropItem(); }
         heldItem = item;
         heldItem.rb.isKinematic = true;

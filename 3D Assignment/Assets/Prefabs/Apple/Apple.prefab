@@ -211,6 +211,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 272450004905485434}
+  isHoldable: 0
   rb: {fileID: 0}
   attackDamage: 1
   impactDamage: 1
@@ -386,6 +387,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 5570116446261643414}
+  isHoldable: 0
   rb: {fileID: 0}
   attackDamage: 1
   impactDamage: 1
@@ -561,6 +563,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 1267957125702807028}
+  isHoldable: 0
   rb: {fileID: 0}
   attackDamage: 1
   impactDamage: 1
@@ -736,6 +739,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 2849165770554417289}
+  isHoldable: 0
   rb: {fileID: 0}
   attackDamage: 1
   impactDamage: 1
@@ -911,6 +915,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Holdable
   attachPoint: {fileID: 1617744736431179056}
+  isHoldable: 0
   rb: {fileID: 0}
 --- !u!1 &5494003831230942081
 GameObject:
@@ -1083,6 +1088,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 2059706594928011031}
+  isHoldable: 0
   rb: {fileID: 0}
   attackDamage: 1
   impactDamage: 1
@@ -1259,6 +1265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 3235885556293078198}
+  isHoldable: 1
   rb: {fileID: 0}
   attackDamage: 2
   impactDamage: 2
@@ -1450,6 +1457,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 6123045933087731126}
+  isHoldable: 0
   rb: {fileID: 0}
   attackDamage: 1
   impactDamage: 1
@@ -1625,6 +1633,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 3499198938900285239}
+  isHoldable: 0
   rb: {fileID: 0}
   attackDamage: 1
   impactDamage: 1
@@ -1800,6 +1809,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 2863371131117944760}
+  isHoldable: 0
   rb: {fileID: 0}
   attackDamage: 1
   impactDamage: 1

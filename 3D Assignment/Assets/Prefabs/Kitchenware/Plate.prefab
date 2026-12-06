@@ -172,6 +172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 98516440896072499}
+  isHoldable: 1
   rb: {fileID: 0}
   attackDamage: 3
   impactDamage: 2
@@ -348,6 +349,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 7369549657580215165}
+  isHoldable: 1
   rb: {fileID: 0}
   attackDamage: 3
   impactDamage: 2
@@ -524,6 +526,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 7175825727037344668}
+  isHoldable: 1
   rb: {fileID: 0}
   attackDamage: 3
   impactDamage: 2
@@ -700,6 +703,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 4517787800559126893}
+  isHoldable: 1
   rb: {fileID: 0}
   attackDamage: 3
   impactDamage: 2
@@ -876,6 +880,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 8370690107419139532}
+  isHoldable: 1
   rb: {fileID: 0}
   attackDamage: 3
   impactDamage: 2
@@ -1090,6 +1095,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 902361283809491071}
+  isHoldable: 1
   rb: {fileID: 0}
   attackDamage: 3
   impactDamage: 2
@@ -1266,6 +1272,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 1011954022411674029}
+  isHoldable: 1
   rb: {fileID: 0}
   attackDamage: 3
   impactDamage: 2
@@ -1301,7 +1308,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8652283769738336374}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.000000081460335, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.061, y: 0.83288825, z: 0.871}
   m_LocalScale: {x: 1.5, y: 1, z: 1.5}
   m_ConstrainProportionsScale: 0
@@ -1459,6 +1466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactWeapon
   attachPoint: {fileID: 8540935041434911986}
+  isHoldable: 1
   rb: {fileID: 0}
   attackDamage: 4
   impactDamage: 3

@@ -5,8 +5,11 @@ public class DemonInteractionHandler : MonoBehaviour
     [SerializeField] private int damage = 25;
     [SerializeField] private GameObject fireEffect;
     [SerializeField] private float throwForce = 10f;
+    [SerializeField] private float throwCooldown = 3f;
+    [SerializeField, Range(0f, 1f)] private float throwChance = 0.5f;
     [SerializeField] private float holdableLevitateSpeed = 1f;
     [SerializeField] private float holdableLevitateHeight = 2f;
+    private float nextThrowTime;
 
     private DemonManager demonManager;
     private Holdable holdable;
@@ -52,8 +55,14 @@ public class DemonInteractionHandler : MonoBehaviour
 
     private void HandleHoldableInteraction(Holdable holdable)
     {
-        if (holdableState != HoldableState.None) return;
+        if (holdableState != HoldableState.None || Time.time < nextThrowTime) return;
+        if (PlayerManager.Instance.HeldItemManager.heldItem == holdable) { return; }
+        if (holdable.GetComponentInChildren<Hazard>() != null) { return; }
+        nextThrowTime = Time.time + throwCooldown;
+        if (Random.value > throwChance) return;
+
         this.holdable = holdable;
+        holdable.isHoldable = false;
         holdable.rb.isKinematic = true;
         holdableState = HoldableState.Levitating;
     }
